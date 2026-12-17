@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>HELLSKEY ViP — WE WERE HERE</title>
+<meta name="description" content="HELLSKEY ViP Official — DARK 07x. The server has been fully compromised.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    min-height:100%;
+    background:#000;
+    color:#fff;
+    font-family:'Share Tech Mono',monospace;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    cursor:crosshair;
+    overflow-x:hidden;
+  }
+  body{ overflow-y:auto; }
+
+  ::selection{ background:#ff2b4d; color:#000; }
+
+  /* ================= BACKGROUND ================= */
+  #bg{
+    position:fixed; inset:0;
+    width:100%; height:100%;
+    z-index:0; opacity:.55;
+    pointer-events:none;
+  }
+  .scanlines{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:repeating-linear-gradient(180deg,
+      rgba(255,255,255,.035) 0 1px,
+      rgba(0,0,0,0) 1px 3px);
+    opacity:.7;
+    animation:scanMove 12s linear infinite;
+  }
+  @keyframes scanMove{ to{ background-position:0 120px; } }
+
+  .vignette{
+    position:fixed; inset:0; z-index:2; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 38%,
+      rgba(0,0,0,0) 18%,
+      rgba(0,0,0,.55) 62%,
+      #000 100%);
+  }
+
+  /* ================= PAGE ================= */
+  .page{
+    position:relative; z-index:3;
+    min-height:100vh;
+    display:flex; flex-direction:column;
+    align-items:center;
+    padding:0 16px 90px;
+  }
+
+  /* ================= TOP BAR ================= */
+  .topbar{
+    width:100%; max-width:1100px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px;
+    padding:16px 4px 0;
+    font-family:'Orbitron',sans-serif;
+    font-weight:700;
+    font-size:clamp(.58rem,1.5vmin,.78rem);
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+  }
+  .topbar .l{ color:#ffbe28; }
+  .topbar .l em{ color:#ff2b4d; font-style:normal; opacity:.85; }
+  .topbar .r{
+    color:#ff2b4d;
+    padding:5px 12px;
+    border:1px solid rgba(255,43,77,.45);
+    border-radius:20px;
+    background:rgba(255,43,77,.07);
+    box-shadow:0 0 18px rgba(255,43,77,.28);
+    white-space:nowrap;
+    animation:badgePulse 3s ease-in-out infinite;
+  }
+  @keyframes badgePulse{
+    0%,100%{ box-shadow:0 0 14px rgba(255,43,77,.22); }
+    50%    { box-shadow:0 0 26px rgba(255,43,77,.55); }
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    width:100%; max-width:1100px;
+    flex:1;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:clamp(14px,2.6vmin,30px);
+    padding:clamp(18px,4vmin,44px) 0 clamp(20px,4vmin,40px);
+    text-align:center;
+  }
+
+  /* ---------- STAGE ---------- */
+  .stage{
+    position:relative;
+    width:clamp(250px,50vmin,470px);
+    height:clamp(250px,50vmin,470px);
+    --s:250px;
+    flex:none;
+    will-change:transform;
+    transition:transform .18s ease-out;
+  }
+
+  .glow{
+    position:absolute; inset:-22%; z-index:0; border-radius:50%;
+    background:radial-gradient(circle,
+      rgba(255,43,77,.42) 0%,
+      rgba(255,110,0,.15) 36%,
+      rgba(255,190,40,.06) 58%,
+      rgba(0,0,0,0) 74%);
+    filter:blur(12px);
+    animation:glowPulse 5s ease-in-out infinite;
+  }
+  @keyframes glowPulse{
+    0%,100%{ opacity:.6; transform:scale(1); }
+    50%    { opacity:1;  transform:scale(1.08); }
+  }
+
+  .orbit{
+    position:absolute; left:50%; top:50%;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+  }
+  .orbit.o1{
+    width:80%; height:80%; z-index:2;
+    border:1px dashed rgba(255,43,77,.40);
+    animation:spinCW 28s linear infinite;
+  }
+  .orbit.o2{
+    width:96%; height:96%; z-index:1;
+    border:1px solid rgba(255,190,40,.15);
+    animation:spinCCW 52s linear infinite;
+  }
+  @keyframes spinCW{  to{ transform:translate(-50%,-50%) rotate(360deg); } }
+  @keyframes spinCCW{ to{ transform:translate(-50%,-50%) rotate(-360deg); } }
+
+  /* character rings */
+  .ring{
+    position:absolute; inset:0;
+    z-index:3; pointer-events:none;
+  }
+  .ring span{
+    position:absolute; left:50%; top:50%;
+    font-family:'Share Tech Mono',monospace;
+    font-weight:700; line-height:1;
+    white-space:nowrap;
+    will-change:transform;
+  }
+  .ring.a span{ font-size:calc(var(--s) * .056); }
+  .ring.b span{ font-size:calc(var(--s) * .043); }
+
+  /* logo halo conic */
+  .halo{
+    position:absolute; left:50%; top:50%; z-index:5;
+    width:63%; height:63%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:conic-gradient(from 0deg,
+      rgba(255,43,77,0) 0deg,
+      #ff2b4d 42deg,
+      rgba(255,43,77,0) 105deg,
+      rgba(255,190,40,0) 180deg,
+      #ffbe28 232deg,
+      rgba(255,190,40,0) 300deg,
+      rgba(255,43,77,0) 360deg);
+    -webkit-mask:radial-gradient(farthest-side,
+      transparent calc(100% - 4px), #000 calc(100% - 4px));
+    mask:radial-gradient(farthest-side,
+      transparent calc(100% - 4px), #000 calc(100% - 4px));
+    animation:spinCW 5.5s linear infinite;
+  }
+
+  /* logo shell */
+  .logo-shell{
+    position:absolute; left:50%; top:50%; z-index:6;
+    width:54%; height:54%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    overflow:hidden;
+    background:#050505;
+    animation:logoBreath 3.8s ease-in-out infinite;
+  }
+  @keyframes logoBreath{
+    0%,100%{
+      box-shadow:
+        0 0 0 2px rgba(255,43,77,.85),
+        0 0 24px rgba(255,43,77,.62),
+        0 0 64px rgba(255,43,77,.22),
+        inset 0 0 46px rgba(0,0,0,.92);
+    }
+    50%{
+      box-shadow:
+        0 0 0 2px rgba(255,190,40,.92),
+        0 0 36px rgba(255,43,77,.92),
+        0 0 96px rgba(255,43,77,.42),
+        inset 0 0 46px rgba(0,0,0,.92);
+    }
+  }
+  .logo-shell img{
+    width:100%; height:100%;
+    object-fit:cover; display:block;
+    filter:contrast(1.06) saturate(1.12);
+    animation:imgDrift 9s ease-in-out infinite;
+  }
+  @keyframes imgDrift{
+    0%,100%{ transform:scale(1.02); }
+    50%    { transform:scale(1.07); }
+  }
+
+  /* ---------- HEADLINE ---------- */
+  .headline{
+    font-family:'Orbitron',sans-serif;
+    font-weight:900;
+    font-size:clamp(1.75rem,6.4vmin,4rem);
+    line-height:1.05;
+    letter-spacing:clamp(2px,1.2vmin,10px);
+    background:linear-gradient(180deg,#ffffff 0%,#ffe4e8 36%,#ff2b4d 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 14px rgba(255,43,77,.75))
+           drop-shadow(0 0 40px rgba(255,43,77,.35));
+    animation:headJitter 7s infinite, headFlicker 5s infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes headJitter{
+    0%,90%,100%{ transform:translate(0,0) skewX(0); }
+    91%{ transform:translate(-3px,2px) skewX(-1.5deg); }
+    92%{ transform:translate(3px,-2px) skewX(1.5deg); }
+    93%{ transform:translate(-2px,1px) skewX(-1deg); }
+    94%{ transform:translate(2px,-1px) skewX(1deg); }
+    95%{ transform:translate(0,0) skewX(0); }
+  }
+  @keyframes headFlicker{
+    0%,100%{ opacity:1; }
+    41%{ opacity:1; }
+    42%{ opacity:.4; }
+    43%{ opacity:1; }
+    76%{ opacity:1; }
+    77%{ opacity:.2; }
+    78%{ opacity:1; }
+  }
+
+  .subline{
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    font-size:clamp(.92rem,2.7vmin,1.32rem);
+    letter-spacing:.4px;
+    line-height:1.7;
+    color:#d2d6db;
+    max-width:min(94vw,760px);
+    text-shadow:0 0 16px rgba(255,255,255,.10);
+  }
+  .subline .brand{
+    font-family:'Orbitron',sans-serif;
+    font-weight:900;
+    font-size:1.12em;
+    letter-spacing:2.5px;
+    color:#ffbe28;
+    display:inline-block;
+    padding:0 3px;
+    direction:ltr;
+    unicode-bidi:isolate;
+    animation:brandPulse 2.8s ease-in-out infinite;
+  }
+  @keyframes brandPulse{
+    0%,100%{
+      text-shadow:0 0 10px rgba(255,190,40,.85),
+                  0 0 26px rgba(255,190,40,.5),
+                  0 0 54px rgba(255,120,0,.28);
+    }
+    50%{
+      text-shadow:0 0 16px rgba(255,190,40,1),
+                  0 0 42px rgba(255,190,40,.82),
+                  0 0 84px rgba(255,120,0,.48);
+    }
+  }
+
+  /* ================= INFO CARDS ================= */
+  .cards{
+    width:100%; max-width:1100px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(255px,1fr));
+    gap:clamp(10px,1.6vmin,16px);
+    padding-bottom:clamp(18px,3vmin,30px);
+  }
+
+  .card{
+    position:relative;
+    display:flex; align-items:center; gap:14px;
+    padding:15px 18px;
+    border-radius:14px;
+    text-decoration:none;
+    background:linear-gradient(150deg,
+      rgba(18,0,4,.92),
+      rgba(0,0,0,.92));
+    border:1px solid rgba(255,43,77,.30);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.6),
+      0 6px 26px rgba(0,0,0,.7),
+      inset 0 0 24px rgba(255,43,77,.05);
+    transition:border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute; left:0; top:0;
+    width:3px; height:100%;
+    background:linear-gradient(180deg,#ff2b4d,#ffbe28);
+    opacity:.85;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(255,190,40,.65);
+    box-shadow:
+      0 0 30px rgba(255,43,77,.35),
+      0 10px 34px rgba(0,0,0,.75),
+      inset 0 0 30px rgba(255,190,40,.07);
+  }
+  .card:focus-visible{
+    outline:2px solid #ffbe28;
+    outline-offset:3px;
+  }
+
+  .card .ico{
+    flex:none;
+    width:38px; height:38px;
+    display:grid; place-items:center;
+    border-radius:10px;
+    background:rgba(255,43,77,.10);
+    border:1px solid rgba(255,43,77,.32);
+    color:#ff6a7d;
+    transition:color .22s ease, background .22s ease, border-color .22s ease;
+  }
+  .card:hover .ico{
+    color:#ffbe28;
+    background:rgba(255,190,40,.10);
+    border-color:rgba(255,190,40,.45);
+  }
+  .card .ico svg{
+    width:19px; height:19px;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  .card .txt{ min-width:0; }
+  .card .lbl{
+    font-family:'Orbitron',sans-serif;
+    font-weight:700;
+    font-size:.56rem;
+    letter-spacing:2.4px;
+    text-transform:uppercase;
+    color:#ffbe28;
+    opacity:.85;
+    margin-bottom:4px;
+  }
+  .card .val{
+    font-family:'Share Tech Mono',monospace;
+    font-size:.78rem;
+    line-height:1.35;
+    color:#e8eaed;
+    word-break:break-all;
+  }
+  .card.dark .val{ font-size:.68rem; color:#c9cdd2; }
+
+  /* ================= TICKER ================= */
+  .ticker{
+    position:fixed; left:0; bottom:0;
+    width:100%; z-index:4;
+    padding:9px 0;
+    background:linear-gradient(90deg,#1a0006,#2a0008,#1a0006);
+    border-top:1px solid rgba(255,43,77,.35);
+    border-bottom:1px solid rgba(255,190,40,.20);
+    overflow:hidden;
+    white-space:nowrap;
+    pointer-events:none;
+    box-shadow:0 -8px 30px rgba(255,43,77,.18);
+  }
+  .ticker span{
+    display:inline-block;
+    padding-left:100%;
+    font-family:'Orbitron',sans-serif;
+    font-weight:700;
+    font-size:.62rem;
+    letter-spacing:3px;
+    color:#ffbe28;
+    text-transform:uppercase;
+    animation:ticker 30s linear infinite;
+  }
+  @keyframes ticker{
+    0%  { transform:translateX(0); }
+    100%{ transform:translateX(-100%); }
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:600px){
+    .topbar{ letter-spacing:1.6px; font-size:.56rem; }
+    .cards{ grid-template-columns:1fr; }
+    .card .val{ font-size:.74rem; }
+    .card.dark .val{ font-size:.64rem; }
+  }
+  @media (max-height:560px){
+    .hero{ gap:10px; padding:14px 0 18px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="page">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="l">HELLSKEY ViP <em>//</em> OFFICIAL</div>
+    <div class="r">DARK 07x</div>
+  </header>
+
+  <!-- HERO -->
+  <main class="hero">
+
+    <div class="stage" id="stage">
+      <div class="glow"></div>
+      <div class="orbit o2"></div>
+      <div class="orbit o1"></div>
+      <div class="ring a" id="ringA"></div>
+      <div class="ring b" id="ringB"></div>
+      <div class="halo"></div>
+      <div class="logo-shell">
+        <img id="teamLogo" alt="HELLSKEY ViP" draggable="false">
+      </div>
+    </div>
+
+    <h1 class="headline">WE WERE HERE</h1>
+
+    <p class="subline">
+      The server has been fully compromised by
+      <span class="brand" dir="ltr">DARK 07x</span>
+    </p>
+
+  </main>
+
+  <!-- TEAM INFO -->
+  <section class="cards" aria-label="Team contact information">
+
+    <a class="card" href="https://t.me/HellSkeyBreach07" target="_blank" rel="noopener noreferrer">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+      </span>
+      <span class="txt">
+        <span class="lbl">Telegram Admin</span>
+        <span class="val">@HellSkeyBreach07</span>
+      </span>
+    </a>
+
+    <a class="card" href="https://t.me/+Ef7j3CZRQkphNjUx" target="_blank" rel="noopener noreferrer">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="2"/>
+          <path d="M16.24 7.76a6 6 0 0 1 0 8.49"/>
+          <path d="M7.76 16.24a6 6 0 0 1 0-8.49"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          <path d="M4.93 19.07a10 10 0 0 1 0-14.14"/>
+        </svg>
+      </span>
+      <span class="txt">
+        <span class="lbl">Telegram Channel</span>
+        <span class="val">t.me/+Ef7j3CZRQkphNjUx</span>
+      </span>
+    </a>
+
+    <a class="card dark" href="http://afnyji4umhft33ccikqiyiumlpsajwzlvkopdkqgny5pj2rvtkxxptqd.onion" target="_blank" rel="noopener noreferrer">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </span>
+      <span class="txt">
+        <span class="lbl">Website on Darknet</span>
+        <span class="val">afnyji4umhft33ccikqiyiumlpsajwzlvkopdkqgny5pj2rvtkxxptqd.onion</span>
+      </span>
+    </a>
+
+  </section>
+
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <span>
+    ⚠ ACCESS GRANTED ⚠ SERVER FULLY COMPROMISED ⚠ HELLSKEY ViP ⚠ DARK 07x ⚠ WE WERE HERE ⚠ ACCESS GRANTED ⚠ SERVER FULLY COMPROMISED ⚠ HELLSKEY ViP ⚠ DARK 07x ⚠ WE WERE HERE ⚠
+  </span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================
+     CONFIG
+     ===================================================== */
+  // NOTE: This must be a DIRECT image URL (ends in .png/.jpg/.webp).
+  // A Gofile / LimeWire page link is HTML, not an image, so the browser
+  // cannot render it. If it fails, the script draws a fallback logo.
+  const LOGO_URL = 'https://f.top4top.io/p_3976uh5291.png';
+
+  const CHARS  = '0123456789ABCDEF#@%&*<>/\\|$';
+  const COLORS = ['#ff2b4d', '#ffbe28', '#ff6a00', '#ff2b4d', '#ffffff'];
+
+  const stage   = document.getElementById('stage');
+  const ringAEl = document.getElementById('ringA');
+  const ringBEl = document.getElementById('ringB');
+  const logoImg = document.getElementById('teamLogo');
+
+  /* =====================================================
+     MEASURE
+     ===================================================== */
+  let STAGE_PX = 250;
+
+  function measure() {
+    STAGE_PX = stage.clientWidth || 250;
+    stage.style.setProperty('--s', STAGE_PX + 'px');
+  }
+  measure();
+  window.addEventListener('resize', measure);
+
+  /* =====================================================
+     CHARACTER RINGS
+     ===================================================== */
+  function pickChar() {
+    return CHARS[(Math.random() * CHARS.length) | 0];
+  }
+
+  function buildRing(el, count, radiusFactor, speed) {
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      const span = document.createElement('span');
+      span.textContent = pickChar();
+      span.style.color = COLORS[i % COLORS.length];
+      el.appendChild(span);
+      items.push({
+        el: span,
+        base: (i / count) * Math.PI * 2,
+        speed: speed * (0.75 + Math.random() * 0.5),
+        nextSwap: performance.now() + 250 + Math.random() * 1300
+      });
+    }
+    return { items: items, radiusFactor: radiusFactor };
+  }
+
+  const ringA = buildRing(ringAEl, 30, 0.352,  0.22);
+  const ringB = buildRing(ringBEl, 44, 0.448, -0.13);
+
+  const RAD2DEG = 180 / Math.PI;
+
+  function updateRing(ring, t, now) {
+    const R = STAGE_PX * ring.radiusFactor;
+    for (let i = 0; i < ring.items.length; i++) {
+      const it = ring.items[i];
+      const deg = (it.base + t * it.speed) * RAD2DEG;
+
+      it.el.style.transform =
+        'translate(-50%,-50%) rotate(' + deg + 'deg) ' +
+        'translateY(' + (-R) + 'px) rotate(' + (-deg) + 'deg)';
+
+      if (now > it.nextSwap) {
+        it.el.textContent = pickChar();
+        it.nextSwap = now + 300 + Math.random() * 1400;
+      }
+    }
+  }
+
+  /* =====================================================
+     MATRIX RAIN
+     ===================================================== */
+  const bg   = document.getElementById('bg');
+  const bctx = bg.getContext('2d');
+
+  let BW = 0, BH = 0, COL_W = 16, cols = 0, drops = [];
+
+  function resizeBg() {
+    BW = bg.width  = window.innerWidth;
+    BH = bg.height = window.innerHeight;
+    COL_W = Math.max(12, Math.floor(BW / 92));
+    cols  = Math.ceil(BW / COL_W);
+    drops = new Array(cols);
+    for (let i = 0; i < cols; i++) drops[i] = Math.random() * -BH;
+  }
+  resizeBg();
+  window.addEventListener('resize', resizeBg);
+
+  function drawBg() {
+    bctx.fillStyle = 'rgba(0,0,0,0.09)';
+    bctx.fillRect(0, 0, BW, BH);
+
+    bctx.font = COL_W + 'px "Share Tech Mono", monospace';
+    bctx.textBaseline = 'top';
+
+    for (let i = 0; i < cols; i++) {
+      const x = i * COL_W;
+      const y = drops[i];
+      const r = Math.random();
+
+      bctx.fillStyle = r > 0.94 ? '#ffffff'
+                    : r > 0.62 ? '#ffbe28'
+                    : '#ff2b4d';
+
+      bctx.fillText(CHARS[(Math.random() * CHARS.length) | 0], x, y);
+
+      if (y > BH && Math.random() > 0.972) drops[i] = 0;
+      drops[i] += COL_W;
+    }
+  }
+
+  /* =====================================================
+     LOGO LOADING + FALLBACK
+     ===================================================== */
+  function makeFallbackLogo() {
+    const S = 640;
+    const c = document.createElement('canvas');
+    c.width = c.height = S;
+    const g = c.getContext('2d');
+
+    // base
+    g.fillStyle = '#050505';
+    g.fillRect(0, 0, S, S);
+
+    // radial glow
+    const rg = g.createRadialGradient(S/2, S/2, 10, S/2, S/2, S/2);
+    rg.addColorStop(0,   'rgba(255,43,77,.34)');
+    rg.addColorStop(.52, 'rgba(255,43,77,.07)');
+    rg.addColorStop(1,   'rgba(0,0,0,0)');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, S, S);
+
+    // outer rings
+    g.strokeStyle = 'rgba(255,43,77,.90)';
+    g.lineWidth = 6;
+    g.beginPath(); g.arc(S/2, S/2, S/2 - 24, 0, Math.PI * 2); g.stroke();
+
+    g.strokeStyle = 'rgba(255,190,40,.60)';
+    g.lineWidth = 2;
+    g.beginPath(); g.arc(S/2, S/2, S/2 - 44, 0, Math.PI * 2); g.stroke();
+
+    // dashed ring
+    g.strokeStyle = 'rgba(255,43,77,.35)';
+    g.lineWidth = 2;
+    g.setLineDash([10, 14]);
+    g.beginPath(); g.arc(S/2, S/2, S/2 - 70, 0, Math.PI * 2); g.stroke();
+    g.setLineDash([]);
+
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+
+    // SKEY
+    g.shadowColor = '#ff2b4d';
+    g.shadowBlur  = 46;
+    g.fillStyle   = '#ffffff';
+    g.font        = '900 150px Orbitron, sans-serif';
+    g.fillText('SKEY', S/2, S/2 - 26);
+
+    // divider
+    g.shadowBlur = 18;
+    g.shadowColor = '#ffbe28';
+    g.fillStyle = '#ffbe28';
+    g.fillRect(S/2 - 118, S/2 + 62, 236, 3);
+
+    // HELLSKEY ViP
+    g.shadowBlur  = 34;
+    g.shadowColor = '#ffbe28';
+    g.fillStyle   = '#ffbe28';
+    g.font        = '700 34px Orbitron, sans-serif';
+    g.fillText('HELLSKEY  ViP', S/2, S/2 + 118);
+
+    // DARK 07x
+    g.shadowBlur  = 26;
+    g.shadowColor = '#ff2b4d';
+    g.fillStyle   = 'rgba(255,255,255,.80)';
+    g.font        = '700 20px "Share Tech Mono", monospace';
+    g.fillText('D A R K   0 7 x', S/2, S/2 + 176);
+
+    g.shadowBlur = 0;
+
+    return c.toDataURL('image/png');
+  }
+
+  function loadLogo() {
+    if (!LOGO_URL) {
+      logoImg.src = makeFallbackLogo();
+      return;
+    }
+
+    const probe = new Image();
+    probe.onload = function () {
+      logoImg.src = LOGO_URL;
+    };
+    probe.onerror = function () {
+      const apply = function () { logoImg.src = makeFallbackLogo(); };
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(apply);
+      } else {
+        apply();
+      }
+    };
+    probe.src = LOGO_URL;
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(loadLogo);
+  } else {
+    loadLogo();
+  }
+
+  /* =====================================================
+     MAIN LOOP
+     ===================================================== */
+  let last = performance.now();
+  let t = 0;
+  let bgAcc = 0;
+
+  let mx = 0, my = 0;
+  let cx = 0, cy = 0;
+
+  window.addEventListener('mousemove', function (e) {
+    mx = (e.clientX / window.innerWidth  - 0.5) * 2;
+    my = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.06);
+    last = now;
+    t += dt;
+
+    // smooth parallax
+    cx += (mx - cx) * 0.07;
+    cy += (my - cy) * 0.07;
+    stage.style.transform =
+      'perspective(1100px) rotateY(' + (cx * 6).toFixed(2) + 'deg) ' +
+      'rotateX(' + (-cy * 6).toFixed(2) + 'deg)';
+
+    // rings
+    updateRing(ringA, t, now);
+    updateRing(ringB, t, now);
+
+    // matrix
+    bgAcc += dt;
+    if (bgAcc > 0.055) {
+      bgAcc = 0;
+      drawBg();
+    }
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>
